@@ -1,0 +1,61 @@
+/* The panel of the maker: a place to read. Same letters and colours as the site, without its pictures. */
+.panel { background: var(--night); min-height: 100vh; }
+.panel main { max-width: 900px; padding-block: 2rem 5rem; }
+.panel .bar { position: sticky; background: rgb(10 7 9 / 0.94); border-bottom: 1px solid var(--line); padding-inline: max(var(--side), (100vw - 900px) / 2 + var(--side)); }
+.panel .bar::before { display: none; }
+.panel .bar-name { font: 700 1.25rem/1.4 var(--text); }
+.door h1 { font: 700 2rem/1.4 var(--text); }
+.panel .bar-nav a, .plain { color: var(--ash); }
+.plain { background: none; border: 0; padding: 9px 6px; cursor: pointer; line-height: 1.3; }
+.plain:hover { color: var(--bone); text-decoration: underline; text-decoration-color: var(--blood); text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.bar-lang { text-decoration: none; }
+.plain:focus-visible, .act:focus-visible { outline-offset: 2px; }
+
+.door { max-width: 27rem; margin-top: 2rem; }
+.door h1 { margin-bottom: 0.75rem; }
+.door .lead { margin-bottom: 1.5rem; font-size: var(--s-text); }
+.todo { display: grid; gap: 0.75rem; }
+.todo li { background: var(--raised); padding: 0.8rem 1.1rem; }
+.todo b { color: var(--fire); margin-inline-end: 0.5em; }
+.no.big { background: #35161a; color: #f6cfc6; padding: 0.5rem 1rem 0.65rem; margin-bottom: 1.25rem; }
+
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1.5rem; margin-bottom: 1.5rem; }
+.tabs { display: flex; flex-wrap: wrap; }
+.tabs a { color: var(--ash); text-decoration: none; padding: 8px 14px 10px; line-height: 1.3; border-bottom: 2px solid var(--stone); }
+.tabs a:hover { color: var(--bone); }
+.tabs a[aria-current] { color: var(--bone); border-color: var(--blood); }
+.tabs a:focus-visible { outline-offset: 0; }
+.tabs b { font-weight: 600; color: var(--fire); margin-inline-start: 0.2em; }
+.find { display: flex; gap: 6px; flex: 1 1 17rem; max-width: 24rem; }
+.find input { flex: 1; min-width: 0; border: 0; box-shadow: inset 0 0 0 1px #766762; border-radius: 0; background: var(--raised); color: var(--bone); font: 400 var(--s-text)/1.6 var(--text); padding: 7px 12px 8px; -webkit-appearance: none; appearance: none; }
+.find input::placeholder { color: var(--ash); opacity: 1; }
+.find input:focus-visible { outline-offset: 0; }
+
+.act { background: rgb(239 228 207 / 0.12); border: 0; padding: 7px 14px 9px; min-height: 44px; font-size: var(--s-small); line-height: 1.6; cursor: pointer; transition: background-color 0.12s; }
+.act:hover { background: rgb(239 228 207 / 0.22); }
+.act.hard:hover { background: var(--blood); }
+
+.notes { list-style: none; }
+.note { background: #120d0f; padding: 1.1rem 1.35rem 1.25rem; margin-bottom: 14px; border-inline-start: 4px solid transparent; }
+.note.new { background: #1a1215; border-color: var(--blood); }
+.note.starred { border-color: var(--fire); }
+.note-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.9rem; }
+.note h2 { font: 700 1.3125rem/1.5 var(--text); letter-spacing: 0; overflow-wrap: anywhere; }
+.badge { background: var(--blood); color: #fff6e6; font-size: 0.875rem; line-height: 1.6; padding: 0 9px; }
+.note time { color: var(--ash); font-size: var(--s-small); margin-inline-start: auto; }
+.note-text { margin-top: 0.35rem; max-width: 38em; overflow-wrap: anywhere; }
+.note-do { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.9rem; }
+.empty { font-size: var(--s-lead); color: var(--ash); padding-block: 2.5rem; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-block: 1.5rem; }
+.pager a { padding: 9px 6px; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 700px) {
+  .panel .bar-nav a, .panel .bar-nav a:not(.bar-get) { display: inline-block; }
+  .panel .bar { height: auto; flex-wrap: wrap; row-gap: 0; padding-block: 4px; }
+  .panel .bar-name { flex: 1 1 100%; padding-block: 8px 2px; }
+  .panel .bar-nav { margin-inline-start: 0; }
+  .panel .bar-lang { margin-inline-start: auto; }
+  .note time { margin-inline-start: 0; flex-basis: 100%; }
+  .find { max-width: none; }
+}
