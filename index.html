@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>The Red Lament | مرثیه‌ی سرخ</title>
+<meta name="claude:search" content="Website of The Red Lament (مرثیه‌ی سرخ), a free gothic 2D soulslike playtest for Windows, in Persian with an English option. A living pixel-art world from the game runs behind the page while one scrolls. Genre and themes, words from the developer, the download with steps, and a feedback form. Tells nothing of the story.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="یک Soulslike دوبعدی با فضای گوتیک، درباره‌ی سوگ. Playtest رایگان برای Windows. / A 2D gothic soulslike about grief. Free playtest for Windows.">
+<meta name="theme-color" content="#0a0709">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Red Lament | مرثیه‌ی سرخ">
+<meta property="og:description" content="یک Soulslike دوبعدی با فضای گوتیک، درباره‌ی سوگ. Playtest رایگان برای Windows.">
+<!-- When the address of the site is known, write it in front: https://your-address/assets/img/share.jpg (messengers need the full address) -->
+<meta property="og:image" content="assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="preload" href="assets/fonts/markazi.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/shabnam.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/first.js"></script>
+</head>
+<body>
+<!--
+  Every text stands here twice: Persian inside the element, English in data-en (data-en-label = aria-label).
+  To change a text, change both. The tone is professional and plain, and gaming words stay in English. The page tells nothing of
+  the story on purpose: people are to meet it in the game.
+  data-mood, data-sun, data-hero ... tell assets/world.js what the world behind a chapter looks like (explained there).
+-->
+<a class="skip" href="#main" data-en="Skip to content">رفتن به محتوا</a>
+<div class="world" aria-hidden="true"><canvas id="world"></canvas></div>
+
+<header class="bar" id="bar">
+  <a class="bar-name" href="#top">The Red Lament</a>
+  <nav class="bar-nav" aria-label="بخش‌های صفحه" data-en-label="Sections of the page">
+    <a href="#about" data-en="About">درباره‌ی بازی</a>
+    <a href="#why" data-en="Developer">سازنده</a>
+    <a href="#feedback" data-en="Feedback">Feedback</a>
+    <a class="bar-get" href="#download" data-en="Download">دانلود</a>
+    <i class="bar-mark" id="bar-mark" aria-hidden="true"></i>
+  </nav>
+  <button class="bar-lang" type="button" id="lang" lang="en" dir="ltr">English</button>
+  <button class="still" type="button" id="still" aria-pressed="false">
+    <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="i-play" d="M3 1l8 5-8 5z"/></svg>
+    <span data-en="Pause motion">توقف حرکت</span>
+  </button>
+  <i class="bar-way" id="bar-way" aria-hidden="true"></i>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="hero" data-mood="pyre_plaza" data-hero="0.2" data-hero-tall="0.5" data-ground="0.87" data-low="66,60,30" data-low-tall="0,0,0">
+  <div class="hero-in">
+    <h1 class="hero-mark"><img id="logo" src="assets/img/logo.png" width="412" height="225" alt="The Red Lament"></h1>
+    <p class="hero-fa" lang="fa" dir="rtl">مرثیه‌ی سرخ</p>
+    <p class="hero-line" data-en="A 2D gothic soulslike about grief">یک Soulslike دوبعدی با فضای گوتیک، درباره‌ی سوگ</p>
+    <div class="hero-do">
+      <a class="btn" data-get hidden href="#download"><span data-en="Download the playtest">دانلود Playtest</span></a>
+      <a class="btn" data-soon href="#download"><span data-en="Playtest coming soon">Playtest به‌زودی</span></a>
+      <a class="btn quiet" href="#about"><span data-en="About the game">درباره‌ی بازی</span></a>
+    </div>
+  </div>
+  <a class="hero-more" href="#about" aria-label="ادامه‌ی صفحه" data-en-label="Continue down the page"><svg class="px chev" viewBox="0 0 10 7" width="20" height="14" shape-rendering="crispEdges" aria-hidden="true"><path class="ib" d="M0 1h2v1h-2zM8 1h2v1h-2zM1 2h2v1h-2zM7 2h2v1h-2zM2 3h2v1h-2zM6 3h2v1h-2zM3 4h4v1h-4zM4 5h2v1h-2z"/></svg><svg class="px chev" viewBox="0 0 10 7" width="20" height="14" shape-rendering="crispEdges" aria-hidden="true"><path class="ib" d="M0 1h2v1h-2zM8 1h2v1h-2zM1 2h2v1h-2zM7 2h2v1h-2zM2 3h2v1h-2zM6 3h2v1h-2zM3 4h4v1h-4zM4 5h2v1h-2z"/></svg></a>
+</section>
+
+<section class="journey" id="about" data-journey aria-label="درباره‌ی بازی" data-en-label="About the game">
+  <div class="journey-view">
+    <article class="beat" data-mood="moon_ravine" data-low="30,58,20" data-sun="0.7,0.32" data-sun-tall="0.62,0.56" data-hero="0.66" data-hero-tall="0.46" data-dim="0.12">
+      <h2 class="words" data-en="A 2D soulslike">Soulslike دوبعدی</h2>
+      <p data-en="The Red Lament is a 2D soulslike in gothic pixel art. You explore a dark world on foot, one fight at a time.">The Red Lament یک Soulslike دوبعدی با Pixel Art و فضای گوتیک است. قدم‌به‌قدم و نبرد به نبرد در دنیایی تاریک پیش می‌روید.</p>
+      <dl class="chips">
+        <div><dt data-en="Genre">ژانر</dt><dd data-en="Soulslike, 2D action">Soulslike، اکشن دوبعدی</dd></div>
+        <div><dt data-en="Art">گرافیک</dt><dd data-en="Gothic pixel art">Pixel Art گوتیک</dd></div>
+      </dl>
+    </article>
+    <article class="beat" data-mood="cinderworks" data-low="20,40,12" data-sun="0.6,0.26" data-sun-tall="0.4,0.55" data-hero="0.62" data-hero-tall="0.42" data-dim="0.08" data-cue="fight">
+      <h2 class="words" data-en="Difficult combat">مبارزه‌های دشوار</h2>
+      <p data-en="You have to read each attack and answer it at the right moment. Patience matters more than speed.">باید هر حمله را بخوانید و در لحظه‌ی درست پاسخ بدهید. صبر مهم‌تر از سرعت است.</p>
+      <dl class="chips">
+        <div><dt data-en="Players">حالت</dt><dd data-en="Single-player">Single-player</dd></div>
+        <div><dt data-en="Status">وضعیت</dt><dd data-en="Early playtest">Playtest اولیه</dd></div>
+      </dl>
+    </article>
+    <article class="beat" data-mood="pale_ash" data-sun="0.78,0.3" data-sun-tall="0.6,0.57" data-hero="0.66" data-hero-tall="0.42" data-dim="0.3" data-cue="kneel">
+      <h2 class="words" data-en="A story about grief">داستانی درباره‌ی سوگ</h2>
+      <p data-en="The story deals with grief and what follows it. Its details are left out of this page on purpose, so that you can experience them in the game.">داستان بازی درباره‌ی سوگ و پیامدهای آن است. جزئیات آن عمداً در این صفحه نیامده تا آن را در خود بازی تجربه کنید.</p>
+      <dl class="chips">
+        <div><dt data-en="Themes">تم</dt><dd data-en="Grief, anger, faith">سوگ، خشم، ایمان</dd></div>
+      </dl>
+    </article>
+    <div class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="why" id="why" aria-labelledby="why-h" data-mood="eclipse" data-sun="0.2,0.3" data-sun-tall="0.5,0.3" data-hero="0.38" data-hero-tall="0.5" data-ground="0.9" data-dim="0.42" data-dim-tall="0.6">
+  <div class="wrap why-in">
+    <div class="why-side">
+      <h2 class="words" id="why-h" data-en="From the developer">از زبان سازنده</h2>
+      <div class="why-mark"><img id="studio" src="assets/img/studio.png" width="289" height="189" loading="lazy" alt="Evermourne Studios"></div>
+    </div>
+    <div class="why-text" id="why-text">
+      <p data-en="I love soulslikes: difficult, dark games in which every fight matters. I wanted to make one of my own.">به سبک Soulslike علاقه‌ی زیادی دارم؛ بازی‌های دشوار و تاریکی که در آنها هر مبارزه اهمیت دارد. می‌خواستم یکی از آنها را خودم بسازم.</p>
+      <p data-en="I also wanted the game to carry the feeling of grief, heavy and slow, but beautiful.">همچنین می‌خواستم بازی حس سوگ را منتقل کند؛ سنگین و آرام، اما زیبا.</p>
+      <p data-en="This version is an early playtest. The game is not finished, and you may run into bugs.">این نسخه یک Playtest اولیه است. بازی هنوز کامل نشده و ممکن است با باگ روبه‌رو شوید.</p>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="download" aria-labelledby="get-h" data-mood="dawn_smoke" data-sun="0.72,0.3" data-sun-tall="0.6,0.5" data-hero="0.52" data-hero-tall="0.36" data-ground="0.86" data-dim="0.34" data-dim-tall="0.5">
+  <div class="wrap get-head">
+    <div class="get-main">
+      <h2 class="words" id="get-h" data-en="Playtest">Playtest</h2>
+      <p class="lead" data-en="Free to download, no installation required">رایگان و بدون نیاز به نصب</p>
+      <div class="phone" id="phone" hidden>
+        <p data-en="The game runs on Windows. Copy the link and open it on your PC.">این بازی روی Windows اجرا می‌شود. لینک صفحه را کپی کنید و روی PC باز کنید.</p>
+        <button class="btn" type="button" id="copy-page"><span data-en="Copy link">کپی لینک</span></button>
+      </div>
+      <div class="get-button">
+        <a class="btn big" id="get" data-get hidden href="#download" rel="noopener"><svg class="px down" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="ib" d="M5 0h2v1h-2zM5 1h2v1h-2zM5 2h2v1h-2zM5 3h2v1h-2zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h1v1h-1zM2 5h2v1h-2zM5 5h2v1h-2zM8 5h2v1h-2zM3 6h6v1h-6zM4 7h4v1h-4zM5 8h2v1h-2zM1 10h10v1h-10zM1 11h10v1h-10z"/></svg><span data-en="Download the playtest">دانلود Playtest</span></a>
+        <button class="btn big" id="get-soon" data-soon type="button" disabled><svg class="px down" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="ib" d="M5 0h2v1h-2zM5 1h2v1h-2zM5 2h2v1h-2zM5 3h2v1h-2zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h1v1h-1zM2 5h2v1h-2zM5 5h2v1h-2zM8 5h2v1h-2zM3 6h6v1h-6zM4 7h4v1h-4zM5 8h2v1h-2zM1 10h10v1h-10zM1 11h10v1h-10z"/></svg><span data-en="Coming soon">به‌زودی</span></button>
+        <p class="get-size" id="get-size"></p>
+      </div>
+      <p class="get-state" id="get-state" role="status"></p>
+      <ul class="mirrors" id="mirrors" hidden></ul>
+    </div>
+  </div>
+
+  <div class="wrap deck">
+    <section class="card steps-card" aria-labelledby="steps-h">
+      <h3 id="steps-h" data-en="Getting started">راهنمای اجرا</h3>
+      <ol class="steps" id="steps">
+        <li><span class="node" aria-hidden="true"><svg class="px flame" viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="ig" d="M4 0h1v1h-1zM3 1h2v1h-2zM3 2h3v1h-3zM2 3h4v1h-4zM7 3h1v1h-1zM1 4h2v1h-2zM5 4h2v1h-2zM1 5h1v1h-1zM6 5h2v1h-2zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM3 8h3v1h-3z"/><path class="io" d="M3 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/><path class="iw" d="M4 4h1v1h-1zM3 5h2v1h-2zM3 6h3v1h-3zM4 7h2v1h-2z"/></svg></span><span class="step" data-en="Download the file.">فایل را دانلود کنید.</span></li>
+        <li><span class="node" aria-hidden="true"><svg class="px flame" viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="ig" d="M4 0h1v1h-1zM3 1h2v1h-2zM3 2h3v1h-3zM2 3h4v1h-4zM7 3h1v1h-1zM1 4h2v1h-2zM5 4h2v1h-2zM1 5h1v1h-1zM6 5h2v1h-2zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM3 8h3v1h-3z"/><path class="io" d="M3 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/><path class="iw" d="M4 4h1v1h-1zM3 5h2v1h-2zM3 6h3v1h-3zM4 7h2v1h-2z"/></svg></span><span class="step" data-en="Extract the zip file.">فایل zip را Extract کنید.</span></li>
+        <li><span class="node" aria-hidden="true"><svg class="px flame" viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="ig" d="M4 0h1v1h-1zM3 1h2v1h-2zM3 2h3v1h-3zM2 3h4v1h-4zM7 3h1v1h-1zM1 4h2v1h-2zM5 4h2v1h-2zM1 5h1v1h-1zM6 5h2v1h-2zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM3 8h3v1h-3z"/><path class="io" d="M3 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/><path class="iw" d="M4 4h1v1h-1zM3 5h2v1h-2zM3 6h3v1h-3zM4 7h2v1h-2z"/></svg></span><span class="step"><span data-en="Run "></span><bdi class="file">The Red Lament.exe</bdi><span data-en="."> را اجرا کنید.</span></span></li>
+        <li><span class="node" aria-hidden="true"><svg class="px flame" viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="ig" d="M4 0h1v1h-1zM3 1h2v1h-2zM3 2h3v1h-3zM2 3h4v1h-4zM7 3h1v1h-1zM1 4h2v1h-2zM5 4h2v1h-2zM1 5h1v1h-1zM6 5h2v1h-2zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM3 8h3v1h-3z"/><path class="io" d="M3 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/><path class="iw" d="M4 4h1v1h-1zM3 5h2v1h-2zM3 6h3v1h-3zM4 7h2v1h-2z"/></svg></span><span class="step"><span data-en="After playing,">پس از بازی،</span> <a href="#feedback" data-en="send your feedback">Feedback خود را ارسال کنید</a>.</span></li>
+      </ol>
+    </section>
+    <dl class="tiles">
+      <div class="card tile t-system"><svg class="px icon" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true"><path class="ib" d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h14v1h-14zM6 12h4v1h-4zM6 13h4v1h-4zM4 14h8v1h-8z"/><path class="ima" d="M3 3h5v1h-5zM3 4h5v1h-5zM3 5h5v1h-5z"/><path class="imb" d="M9 3h4v1h-4zM9 4h4v1h-4zM9 5h4v1h-4z"/><path class="imc" d="M3 7h5v1h-5zM3 8h5v1h-5zM3 9h5v1h-5z"/><path class="imd" d="M9 7h4v1h-4zM9 8h4v1h-4zM9 9h4v1h-4z"/></svg><dt data-en="System">سیستم</dt><dd><bdi>Windows 10 / 11</bdi><small dir="ltr">64-bit</small></dd></div>
+      <div class="card tile t-controls"><svg class="px icon" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true"><path class="ib" d="M3 3h3v1h-3zM10 3h3v1h-3zM2 4h12v1h-12zM1 5h2v1h-2zM4 5h6v1h-6zM11 5h4v1h-4zM1 6h1v1h-1zM5 6h6v1h-6zM12 6h3v1h-3zM1 7h2v1h-2zM4 7h6v1h-6zM11 7h4v1h-4zM1 8h14v1h-14zM1 9h5v1h-5zM10 9h5v1h-5zM1 10h4v1h-4zM11 10h4v1h-4zM2 11h2v1h-2zM12 11h2v1h-2z"/><path class="ima" d="M3 5h1v1h-1zM2 6h3v1h-3zM3 7h1v1h-1z"/><path class="imb" d="M10 5h1v1h-1zM10 7h1v1h-1z"/><path class="imc" d="M11 6h1v1h-1z"/></svg><dt data-en="Controls">کنترل</dt><dd data-en="Keyboard and mouse, or a gamepad">کیبورد و ماوس، یا Gamepad</dd></div>
+      <div class="card tile t-language"><svg class="px icon" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true"><path class="ib" d="M2 1h12v1h-12zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM2 9h12v1h-12zM4 10h2v1h-2zM4 11h1v1h-1z"/><path class="ima" d="M3 3h4v1h-4zM3 4h1v1h-1zM3 5h3v1h-3zM3 6h1v1h-1zM3 7h4v1h-4z"/><path class="imb" d="M8 4h1v1h-1zM10 4h2v1h-2zM8 5h2v1h-2zM12 5h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1z"/></svg><dt data-en="Language">زبان بازی</dt><dd data-en="English">انگلیسی</dd></div>
+      <div class="card tile t-content"><svg class="px icon" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true"><path class="ir" d="M7 1h1v1h-1zM7 2h1v1h-1zM6 3h3v1h-3zM6 4h3v1h-3zM5 5h5v1h-5zM5 6h5v1h-5zM4 7h7v1h-7zM3 8h9v1h-9zM3 9h2v1h-2zM6 9h6v1h-6zM3 10h2v1h-2zM6 10h6v1h-6zM3 11h3v1h-3zM7 11h5v1h-5zM4 12h7v1h-7zM5 13h5v1h-5z"/><path class="imb" d="M5 9h1v1h-1zM5 10h1v1h-1zM6 11h1v1h-1z"/><path class="ima" d="M7 14h1v1h-1zM7 15h1v1h-1z"/></svg><dt data-en="Content">محتوا</dt><dd data-en="Blood and violence">خون و خشونت</dd></div>
+    </dl>
+    <details class="card fold">
+      <summary><span data-en="Windows warning">هشدار Windows</span></summary>
+      <p><span data-en="The game has no digital signature, so Windows may show a warning. If you downloaded the file from this page, click">بازی امضای دیجیتال ندارد و ممکن است Windows هشدار نشان دهد. اگر فایل را از همین صفحه دانلود کرده‌اید، روی</span> <bdi class="file">More info</bdi> <span data-en="and then">و سپس</span> <bdi class="file">Run anyway</bdi><span data-en="."> کلیک کنید.</span></p>
+    </details>
+    <details class="card fold">
+      <summary><span data-en="Verify the file (SHA-256)">بررسی صحت فایل (SHA-256)</span></summary>
+      <p data-en="Open PowerShell in the folder that contains the file and run this command:">در پوشه‌ی فایل، PowerShell را باز کنید و این دستور را اجرا کنید:</p>
+      <code class="code" id="sha-how" dir="ltr"></code>
+      <p data-en="The result should match this code:">نتیجه باید با این کد یکسان باشد:</p>
+      <code class="code" id="sha" dir="ltr"></code>
+      <button class="btn quiet small" type="button" id="copy-sha"><span data-en="Copy">کپی</span></button>
+    </details>
+  </div>
+</section>
+
+<section class="tell" id="feedback" aria-labelledby="tell-h" data-mood="eclipse" data-low="34,20,10" data-sun="0.24,0.26" data-sun-tall="0.5,0.24" data-hero="0.2" data-hero-tall="0.5" data-ground="0.88" data-dim="0.36" data-dim-tall="0.62">
+  <div class="wrap tell-in">
+    <div class="tell-side">
+      <h2 class="words" id="tell-h" data-en="Feedback">Feedback</h2>
+      <p class="lead" data-en="I would especially like to hear your thoughts on the story. Bug reports and other comments are welcome too.">بیش از هر چیز مایلم نظرتان را درباره‌ی داستان بدانم. گزارش باگ و هر نظر دیگری نیز مفید است.</p>
+    </div>
+    <div class="tell-card">
+      <form class="card form" id="form" action="api/feedback" method="post" novalidate>
+        <p class="field">
+          <label for="f-name"><svg class="px flame" viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="ig" d="M4 0h1v1h-1zM3 1h2v1h-2zM3 2h3v1h-3zM2 3h4v1h-4zM7 3h1v1h-1zM1 4h2v1h-2zM5 4h2v1h-2zM1 5h1v1h-1zM6 5h2v1h-2zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM3 8h3v1h-3z"/><path class="io" d="M3 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/><path class="iw" d="M4 4h1v1h-1zM3 5h2v1h-2zM3 6h3v1h-3zM4 7h2v1h-2z"/></svg><span data-en="Name">نام</span></label>
+          <input id="f-name" name="name" type="text" maxlength="60" autocomplete="nickname" required aria-describedby="f-name-no">
+          <span class="no" id="f-name-no"></span>
+        </p>
+        <p class="field">
+          <label for="f-text"><svg class="px flame" viewBox="0 0 9 9" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="ig" d="M4 0h1v1h-1zM3 1h2v1h-2zM3 2h3v1h-3zM2 3h4v1h-4zM7 3h1v1h-1zM1 4h2v1h-2zM5 4h2v1h-2zM1 5h1v1h-1zM6 5h2v1h-2zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM3 8h3v1h-3z"/><path class="io" d="M3 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/><path class="iw" d="M4 4h1v1h-1zM3 5h2v1h-2zM3 6h3v1h-3zM4 7h2v1h-2z"/></svg><span data-en="Message">پیام</span></label>
+          <textarea id="f-text" name="text" rows="6" maxlength="4000" dir="auto" required aria-describedby="f-text-no"></textarea>
+          <span class="no" id="f-text-no"></span>
+        </p>
+        <p class="trap" aria-hidden="true"><label for="f-site">Website</label><input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+        <input type="hidden" name="lang" value="fa">
+        <button class="btn" type="submit" id="f-send"><span id="f-send-t"></span></button>
+        <p class="form-state" id="f-state" role="status"></p>
+        <p class="form-note" data-en="Your name, your message and the time are stored. They are not published on the site.">نام، پیام و زمان ارسال ذخیره می‌شود و در سایت نمایش داده نمی‌شود.</p>
+      </form>
+      <div class="card thanks" id="thanks" tabindex="-1" hidden>
+        <svg class="px flame big" viewBox="0 0 9 9" width="45" height="45" shape-rendering="crispEdges" aria-hidden="true"><path class="ig" d="M4 0h1v1h-1zM3 1h2v1h-2zM3 2h3v1h-3zM2 3h4v1h-4zM7 3h1v1h-1zM1 4h2v1h-2zM5 4h2v1h-2zM1 5h1v1h-1zM6 5h2v1h-2zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM3 8h3v1h-3z"/><path class="io" d="M3 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/><path class="iw" d="M4 4h1v1h-1zM3 5h2v1h-2zM3 6h3v1h-3zM4 7h2v1h-2z"/></svg>
+        <p class="thanks-big" data-en="Thank you. Your feedback has been received.">Feedback شما دریافت شد. سپاسگزارم.</p>
+        <button class="btn quiet" type="button" id="f-again"><span data-en="Send another message">ارسال پیام دیگر</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="wrap end-in">
+    <dl class="credits" lang="en" dir="ltr">
+      <div><dt>Created by</dt><dd>Behrad Badiei</dd></div>
+      <div><dt>Story</dt><dd>Behrad Badiei</dd></div>
+      <div><dt>Character design</dt><dd>Behrad Badiei, SpriteCook</dd></div>
+      <div><dt>Pixel art</dt><dd>SpriteCook, Claude</dd></div>
+      <div><dt>Programming</dt><dd>Claude</dd></div>
+      <div><dt>Music</dt><dd>Flow Music</dd></div>
+      <div><dt>Voices and sound effects</dt><dd>ElevenLabs (elevenlabs.io)</dd></div>
+      <div><dt>Made with</dt><dd>Godot Engine</dd></div>
+      <div><dt>Special thanks</dt><dd>Ehsan Nowroozi</dd></div>
+    </dl>
+    <div class="end-foot">
+      <a class="end-up" href="#top" data-en="Back to top">بازگشت به بالا</a>
+      <p lang="en" dir="ltr">Fonts: <a href="assets/fonts/shabnam-license.txt">Shabnam</a>, <a href="assets/fonts/markazi-OFL.txt">Markazi Text</a>, <a href="assets/fonts/blaka-OFL.txt">Blaka</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="said" id="said" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="assets/world.data.js"></script>
+<script src="assets/marks.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/world.js"></script>
+</body>
+</html>
