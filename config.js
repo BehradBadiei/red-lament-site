@@ -10,7 +10,7 @@ window.SITE = {
   // https://github.com/USERNAME/REPOSITORY/releases/latest/download/The-Red-Lament-Playtest-0.1.0-Windows.zip
   // While it is empty, the page shows "Coming soon". Further links that are not empty are listed under the button.
   links: [
-    { url: ""   /* <-- THE GAME LINK GOES HERE */, fa: "لینک اصلی", en: "Main link" },
+    { url: "https://github.com/BehradBadiei/red-lament-site/releases/download/v0.1.0/The-Red-Lament-Playtest-0.1.0-Windows.zip", fa: "لینک اصلی", en: "Main link" },
     { url: "", fa: "لینک کمکی", en: "Mirror" }
   ]
 };
